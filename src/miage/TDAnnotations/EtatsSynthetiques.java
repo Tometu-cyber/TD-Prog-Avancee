@@ -78,10 +78,47 @@ public class EtatsSynthetiques {
         }
     }
 
+    // 3.2 : exécution des méthodes sous condition
+    public static void executeMethodesFinalisees(Class<?> cl) {
+        System.out.println("Exécution sur " + cl.getName() + " :");
+        try {
+            Constructor<?> constructeur = cl.getDeclaredConstructor();
+            if (!estFinalise(constructeur)) {
+                return;
+            }
+            Object instance = constructeur.newInstance();
+
+            for (Method m : cl.getDeclaredMethods()) {
+                Class<?>[] types = m.getParameterTypes();
+                boolean queDesDouble = types.length > 0 && Arrays.stream(types)
+                        .allMatch(t -> t == double.class || t == Double.class);
+
+                if (estFinalise(m) && queDesDouble) {
+                    Object[] arguments = new Object[types.length];
+                    for (int i = 0; i < arguments.length; i++) {
+                        arguments[i] = (double) (i + 1);
+                    }
+                    System.out.println(m.getName() + Arrays.toString(arguments));
+                    m.invoke(instance, arguments);
+                }
+            }
+        } catch (NoSuchMethodException e) {
+            System.out.println("Pas de constructeur sans paramètre");
+        } catch (ReflectiveOperationException e) {
+            System.out.println("Erreur à l'exécution : " + e);
+        }
+    }
+
+    private static boolean estFinalise(AnnotatedElement element) {
+        InfosDev dev = element.getAnnotation(InfosDev.class);
+        return dev != null && dev.completude() == InfosDev.Completude.FINALISEE;
+    }
+
     public static void main(String[] args) {
         afficheAnnotations(Calculatrice.class);
         afficheAnnotations(AnalyseurDeClasse.class);
         afficheChampsSeance3(Calculatrice.class);
         afficheMethodesNonFinaliseesSeance3(Calculatrice.class);
+        executeMethodesFinalisees(Calculatrice.class);
     }
 }
