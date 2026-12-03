@@ -1,14 +1,20 @@
 package miage.exemple;
 
+import java.io.ObjectStreamField;
 import java.io.Serializable;
 
 public class Personne implements Serializable {
+
+	private static final ObjectStreamField[] serialPersistentFields = {
+		new ObjectStreamField("nom", String.class),
+		new ObjectStreamField("age", int.class)
+	};
 	
 	private String nom;
 	private String prenom1;
 	private String prenom2;
 	private int age;
-	private transient Adresse adresse; // transient exclut l'adresse de la sérialisation
+	private Adresse adresse;
 	
 	public Personne() {
 		prenom2 = "Test";

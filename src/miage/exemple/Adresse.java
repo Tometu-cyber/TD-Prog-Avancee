@@ -1,8 +1,14 @@
 package miage.exemple;
 
+import java.io.ObjectStreamField;
 import java.io.Serializable;
 
 public class Adresse implements Serializable {
+
+	private static final ObjectStreamField[] serialPersistentFields = {
+		new ObjectStreamField("ville", String.class),
+		new ObjectStreamField("numero", int.class)
+	};
 	
 	private String ville;
 	private String rue;
