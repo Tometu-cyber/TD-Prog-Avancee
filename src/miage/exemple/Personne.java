@@ -5,17 +5,19 @@ import java.io.Serializable;
 public class Personne implements Serializable {
 	
 	private String nom;
-	private String prenom;
+	private String prenom1;
+	private String prenom2;
 	private int age;
 	private Adresse adresse;
 	
 	public Personne() {
+		prenom2 = "Test";
 		System.out.println("Constructeur par d�faut de personne");
 	}
 	
 	public Personne (String n, String p, int a) {
 		nom = n;
-		prenom = p;
+		prenom1 = p;
 		age = a;
 	}
      
@@ -26,10 +28,10 @@ public class Personne implements Serializable {
 		this.nom = nom;
 	}
 	public String getPrenom() {
-		return prenom;
+		return prenom1;
 	}
 	public void setPrenom(String prenom) {
-		this.prenom = prenom;
+		this.prenom1 = prenom;
 	}
 	public int getAge() {
 		return age;
