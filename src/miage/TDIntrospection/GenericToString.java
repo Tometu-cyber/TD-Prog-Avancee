@@ -33,6 +33,12 @@ public class GenericToString {
 			return;
 		}
 
+		// Dates du JDK : leurs champs ne sont pas accessibles par réflexion
+		if (o instanceof java.util.Date) {
+			sb.append(o);
+			return;
+		}
+
 		// Tableaux : on affiche chaque élément
 		if (c.isArray()) {
 			sb.append("[");
@@ -66,15 +72,17 @@ public class GenericToString {
 	}
 
 	static public void main(String[] args) {
-		Adresse a = new Adresse("Nice", "Valrose", 28);
-		Personne p = new Personne("Martin", "jean", a);
-		Personne m = new Personne("Martin", "jeanne", a);
-		Etudiant e = new Etudiant("Dupond", 15, p, m);
+		Adresse a = new Adresse("Nice", "Valrose", 28, true);
+		Personne p = new Personne("Martin", "jean", 40);
+		Personne m = new Personne("Martin", "jeanne", 38);
+		Etudiant e = new Etudiant("Dupond", "Paul", 20, new java.util.Date(), "0600000000");
+		p.setAdresse(a);
+		e.setParents(new Personne[] { p, m });
 		System.out.println("classic:" + e.toString());
 		System.out.println("deep:" + new GenericToString().toString(e, 4));
 
 		Object o2 = new Object() {
-			Object[] t = { new Adresse("Marseille", "le vieux port", 24), null, new int[] { 23, 24 } };
+			Object[] t = { new Adresse("Marseille", "le vieux port", 24, false), null, new int[] { 23, 24 } };
 			private int v = 12;
 			String nom = "Paul";
 			Object self = this;

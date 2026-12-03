@@ -1,11 +1,18 @@
 package miage.exemple;
 
+import miage.TDIntrospection.GenericToString;
+
+import java.io.*;
 import java.util.ArrayList;
 import java.util.GregorianCalendar;
 
 public class Promotion2026 {
 
+	private static final String FICHIER = "exercice1Etudiants";
+
 	ArrayList<Etudiant> etudiants;
+	Etudiant rootEtudiant;
+	Adresse rootAdresse;
 	
 	public Promotion2026() {
 	}
@@ -30,6 +37,49 @@ public class Promotion2026 {
 		etudiants.add(2,e);
 		e = new Etudiant("Andre", "Jeanne", 30, dg.getTime(), "9294565478");
 		etudiants.add(3,e);
+		rootEtudiant = etudiants.get(0);
+		rootAdresse = rootEtudiant.getAdresse();
 			}
-	
+
+	void saveEtudiants(String nomFichier) throws IOException {
+		try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(nomFichier))) {
+			// Un seul flux : les références partagées ne sont écrites qu'une fois
+			out.writeObject(etudiants);
+			out.writeObject(rootEtudiant);
+			out.writeObject(rootAdresse);
+		}
+	}
+
+	@SuppressWarnings("unchecked")
+	void retrieveEtudiants(String nomFichier) throws IOException, ClassNotFoundException {
+		try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(nomFichier))) {
+			etudiants = (ArrayList<Etudiant>) in.readObject();
+			rootEtudiant = (Etudiant) in.readObject();
+			rootAdresse = (Adresse) in.readObject();
+		}
+	}
+
+	void affiche() {
+		GenericToString g = new GenericToString();
+		System.out.println("etudiants = " + g.toString(etudiants.toArray(), 5));
+		System.out.println("rootEtudiant = " + g.toString(rootEtudiant, 4));
+		System.out.println("rootAdresse = " + g.toString(rootAdresse, 2));
+		System.out.println("rootEtudiant partagé : " + (rootEtudiant == etudiants.get(0)));
+		System.out.println("rootAdresse partagée : " + (rootAdresse == etudiants.get(0).getAdresse()));
+	}
+
+	// Argument : "save" ou "retrieve"
+	public static void main(String[] args) throws IOException, ClassNotFoundException {
+		Promotion2026 promo = new Promotion2026();
+		if (args.length == 1 && args[0].equals("save")) {
+			promo.init();
+			promo.affiche();
+			promo.saveEtudiants(FICHIER);
+		} else if (args.length == 1 && args[0].equals("retrieve")) {
+			promo.retrieveEtudiants(FICHIER);
+			promo.affiche();
+		} else {
+			System.out.println("Usage : Promotion2026 save|retrieve");
+		}
+	}
 }

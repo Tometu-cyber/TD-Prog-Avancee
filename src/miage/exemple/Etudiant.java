@@ -5,7 +5,7 @@ import java.util.Date;
 public class Etudiant extends Personne {
 	
 	private Date datePremiereInscription;
-	private String numTel;
+	private transient String numTel; // non sauvegardé (confidentialité)
 	Personne[] parents;
 
 	public Etudiant() {

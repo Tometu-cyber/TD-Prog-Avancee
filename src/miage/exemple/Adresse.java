@@ -1,6 +1,8 @@
 package miage.exemple;
 
-public class Adresse {
+import java.io.Serializable;
+
+public class Adresse implements Serializable {
 	
 	private String ville;
 	private String rue;
