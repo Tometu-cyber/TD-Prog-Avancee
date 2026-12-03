@@ -1,5 +1,8 @@
 package miage.exemple;
 
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.util.Date;
 
 public class Etudiant extends Personne {
@@ -40,6 +43,17 @@ public class Etudiant extends Personne {
 
 	public void setNumTel(String numTel) {
 		this.numTel = numTel;
+	}
+
+	// TD3 exo2b : l'adresse est sauvegardée pour les étudiants mais toujours transient dans Personne
+	private void writeObject(ObjectOutputStream out) throws IOException {
+		out.defaultWriteObject(); // Récupère automatiquement les champs de la classe Personne
+		out.writeObject(getAdresse());
+	}
+
+	private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {
+		in.defaultReadObject();
+		setAdresse((Adresse) in.readObject());
 	}
 
 }
