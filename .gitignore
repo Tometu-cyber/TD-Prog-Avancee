@@ -1,0 +1,6 @@
+# Fichiers compilés
+out/
+*.class
+
+# macOS
+.DS_Store
