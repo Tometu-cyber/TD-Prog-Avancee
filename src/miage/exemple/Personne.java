@@ -7,7 +7,8 @@ public class Personne implements Serializable {
 
 	private static final ObjectStreamField[] serialPersistentFields = {
 		new ObjectStreamField("nom", String.class),
-		new ObjectStreamField("age", int.class)
+		new ObjectStreamField("age", int.class),
+		new ObjectStreamField("adresse", Adresse.class)
 	};
 	
 	private String nom;
