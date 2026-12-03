@@ -1,17 +1,23 @@
 package miage.exemple;
 
 public class Adresse {
-
+	
 	private String ville;
 	private String rue;
 	private int numero;
-
-	public Adresse(String v, String r, int n) {
+	private boolean adressePersonnelle;
+	
+	public  Adresse() {
+		System.out.println("Constructeur par d�faut de l'adresse");
+	}
+	
+	public  Adresse(String v, String r, int n, boolean a) {
 		ville = v;
 		rue = r;
 		numero = n;
+		adressePersonnelle = a;
 	}
-
+	
 	public String getVille() {
 		return ville;
 	}
@@ -30,4 +36,12 @@ public class Adresse {
 	public void setNumero(int numero) {
 		this.numero = numero;
 	}
+	public boolean isAdressePersonnelle() {
+		return adressePersonnelle;
+	}
+	public void setAdressePersonnelle(boolean adressePersonnelle) {
+		this.adressePersonnelle = adressePersonnelle;
+	}
+	
+
 }

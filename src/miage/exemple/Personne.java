@@ -1,38 +1,45 @@
-/* Philippe Lahire
- * M1 MIAGE
- */
-
 package miage.exemple;
 
 public class Personne {
-
-	public String nom;
-	public String prenom;
+	
+	private String nom;
+	private String prenom;
+	private int age;
 	private Adresse adresse;
-
-	public Personne(String nom, String prenom) {
-		super();
-		this.setNom(nom);
-		this.prenom = prenom;
+	
+	public Personne() {
+		System.out.println("Constructeur par d�faut de personne");
 	}
-
-	public Personne(String nom, String prenom, Adresse a) {
-		super();
-		this.setNom(nom);
-		this.prenom = prenom;
-		adresse = a;
+	
+	public Personne (String n, String p, int a) {
+		nom = n;
+		prenom = p;
+		age = a;
 	}
-
-	public Personne(String nom) {
-		super();
-		this.setNom(nom);
-	}
-
+     
 	public String getNom() {
 		return nom;
 	}
-
 	public void setNom(String nom) {
 		this.nom = nom;
 	}
+	public String getPrenom() {
+		return prenom;
+	}
+	public void setPrenom(String prenom) {
+		this.prenom = prenom;
+	}
+	public int getAge() {
+		return age;
+	}
+	public void setAge(int age) {
+		this.age = age;
+	}
+	public Adresse getAdresse() {
+		return adresse;
+	}
+	public void setAdresse(Adresse adresse) {
+		this.adresse = adresse;
+	}
+
 }
