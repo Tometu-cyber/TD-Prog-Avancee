@@ -38,8 +38,9 @@ public class EtatsSynthetiques {
         }
     }
 
+    // 3.1.B : champs créés lors de la séance 3, avec leur signature
     public static void afficheChampsSeance3(Class<?> cl) {
-        System.out.println("Champs de " + cl.getName() + " (séance 1) :");
+        System.out.println("Champs de " + cl.getName() + " (séance 3) :");
 
         Field[] champs = null;
         champs = cl.getDeclaredFields();
@@ -47,7 +48,7 @@ public class EtatsSynthetiques {
         for (Field f : champs) {
             InfosGen info = f.getAnnotation(InfosGen.class);
 
-            if (info != null && info.seance() == 1) {
+            if (info != null && info.seance() == 3) {
                 String modificateurs = Modifier.toString(f.getModifiers());
                 String type = f.getType().getSimpleName();
                 String nom = f.getName();
