@@ -8,7 +8,7 @@ public class Personne implements Serializable {
 	private String prenom1;
 	private String prenom2;
 	private int age;
-	private Adresse adresse;
+	private transient Adresse adresse; // transient exclut l'adresse de la sérialisation
 	
 	public Personne() {
 		prenom2 = "Test";
