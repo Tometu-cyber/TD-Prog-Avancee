@@ -3,6 +3,8 @@ package miage.TDIntrospection;
 import miage.TDAnnotations.InfosDev;
 import miage.TDAnnotations.InfosGen;
 
+import java.lang.annotation.Annotation;
+import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.Type;
 import java.lang.reflect.Modifier;
 import java.lang.reflect.Field;
@@ -54,6 +56,7 @@ public class AnalyseurDeClasse {
     @InfosGen(nom = "Courgenay", prenom = "Tom", seance = 1, groupe = InfosGen.Groupe.UN)
     @InfosDev(completude = InfosDev.Completude.COMPLETE)
     public static void afficheEnTeteClasse(Class<?> cl, String decalage) {
+        afficheAnnotations(cl, decalage);
         String mods = Modifier.toString(cl.getModifiers());
         System.out.print(decalage + mods + " class " + cl.getName());
 
@@ -90,6 +93,7 @@ public class AnalyseurDeClasse {
     public static void afficheAttributs(Class<?> cl, String decalage) {
         Field[] champs = cl.getDeclaredFields();
         for (Field f : champs) {
+            afficheAnnotations(f, decalage + "    ");
             String mods = Modifier.toString(f.getModifiers());
             System.out.print(decalage + "    " + mods + " ");
             afficheTypeFull(f.getType(), f.getGenericType(), decalage);
@@ -115,6 +119,7 @@ public class AnalyseurDeClasse {
     public static void afficheConstructeurs(Class<?> cl, String decalage) {
         Constructor<?>[] constructeurs = cl.getDeclaredConstructors();
         for (Constructor<?> constructor : constructeurs) {
+            afficheAnnotations(constructor, decalage + "    ");
             String mods = Modifier.toString(constructor.getModifiers());
             System.out.print(decalage + "    " + mods + " " + constructor.getName() + "(");
             afficheParamsBasic(constructor.getParameterTypes(), decalage);
@@ -129,6 +134,7 @@ public class AnalyseurDeClasse {
         // Affichage des m�thodes de la classe : utilise afficheParamsBasic ou afficheParamsFull
         Method [] methodes = cl.getDeclaredMethods();
         for (Method methode : methodes) {
+            afficheAnnotations(methode, decalage + "    ");
             String mods = Modifier.toString(methode.getModifiers());
             System.out.print(decalage + "    " + mods + " " + methode.getGenericReturnType().getTypeName() + " " + methode.getName() + "(");
 
@@ -160,6 +166,15 @@ public class AnalyseurDeClasse {
                 System.out.print(", ");
             }
             System.out.print(gparams[i].getTypeName());
+        }
+    }
+
+    // TD2 exo1 : affiche les annotations d'un élément
+    @InfosGen(nom = "Courgenay", prenom = "Tom", seance = 2, groupe = InfosGen.Groupe.UN)
+    @InfosDev(completude = InfosDev.Completude.COMPLETE)
+    private static void afficheAnnotations(AnnotatedElement element, String decalage) {
+        for (Annotation a : element.getDeclaredAnnotations()) {
+            System.out.println(decalage + a);
         }
     }
 
